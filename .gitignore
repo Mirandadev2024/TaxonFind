@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Variáveis de ambiente
+.env
+
+# Editor
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

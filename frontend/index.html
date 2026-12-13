@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#344e41">
+  <title>TaxonFind (GO, TO, DF, MG)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M20 34V18M20 25C10 25 7 18 7 11c8 0 13 4 13 14ZM20 20C20 10 26 6 34 6c0 8-4 14-14 14Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 34c-4-3-7-6-8-10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </span>
+      <span><strong>Espécies da região 04</strong><small>MONITOR TAXONÔMICO</small></span>
+    </a>
+    <div class="topbar-right"><span class="live-dot"></span> Dados conectados ao GBIF</div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> EXPLORADOR TAXONÔMICO</div>
+      <h1>Conheça os nomes.<br><em>Acompanhe as mudanças.</em></h1>
+      <p class="hero-copy">Consulte espécies de um gênero com registros de ocorrência no Distrito Federal, Minas Gerais, Goiás e Tocantins e explore sua informação taxonômica no GBIF (Global Biodiversity Information Facility).</p>
+    </section>
+
+    <section class="search-panel" aria-label="Parâmetros da consulta">
+      <div class="panel-heading">
+        <div><span class="section-kicker">NOVA CONSULTA</span><h2>O que você deseja investigar?</h2></div>
+        <span class="step-tag">01 / BUSCA</span>
+      </div>
+      <form id="search-form">
+        <div class="fields">
+          <label class="field field-genus">
+            <span>Gênero botânico</span>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+              <input id="genus" name="genus" type="text" value="Faramea" placeholder="Ex.: Faramea" autocomplete="off" required>
+              <span class="input-hint">Nome científico</span>
+            </div>
+          </label>
+          <label class="field field-region">
+            <span>Região de interesse</span>
+            <div class="select-wrap">
+              <select id="region" name="region">
+                <option value="DF">Distrito Federal, Brasil</option>
+                <option value="GO selected">Goiás, Brasil</option>
+                <option value="MG">Minas Gerais, Brasil</option>
+                <option value="TO">Tocantins, Brasil</option>
+              </select>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+            </div>
+          </label>
+          <button class="search-button" type="submit">
+            <span>Consultar dados</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="form-foot"><span class="secure-icon">↗</span> Consulta em tempo real aos serviços públicos do GBIF</div>
+      </form>
+    </section>
+
+    <section id="results-section" class="results-section" hidden>
+      <div class="results-heading">
+        <div><span class="section-kicker">RESULTADO DA CONSULTA</span><h2 id="results-title">Espécies encontradas</h2><p id="results-subtitle"></p></div>
+        <button id="refresh-button" class="refresh-button" type="button" title="Refazer consulta"><span>↻</span> Atualizar</button>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-label">NOMES ENCONTRADOS</span><strong id="species-count">—</strong><span class="stat-caption">Nomes científicos distintos</span><span class="stat-icon">Aa</span></article>
+        <article class="stat-card"><span class="stat-label">REGISTROS DE OCORRÊNCIA</span><strong id="record-count">—</strong><span class="stat-caption">Registros retornados pelo GBIF</span><span class="stat-icon">⌖</span></article>
+      </div>
+      <div class="table-card">
+        <div class="table-top">
+          <div><h3>Lista taxonômica</h3><p>Registros agrupados por nome científico</p></div>
+          <div class="table-tools"><span id="result-counter" class="result-counter">0 resultados</span><button id="export-button" class="export-button" type="button"><span>↓</span> Exportar CSV</button></div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>ESPÉCIE / NOME CIENTÍFICO</th><th>SITUAÇÃO TAXONÔMICA</th><th>REGISTROS</th><th>IDENTIFICADOR</th><th></th></tr></thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+        <div id="empty-state" class="empty-state" hidden><span>⌕</span><strong>Nenhum nome encontrado</strong><p>Tente outro gênero ou verifique a disponibilidade dos registros na região.</p></div>
+        <div class="table-bottom"><span>Fonte: Sistema de Informação sobre a Biodiversidade Brasileira</span><span id="updated-at"></span></div>
+      </div>
+      <div class="notice"><span class="notice-icon">i</span><p id="notice-text">Os resultados dependem da cobertura dos registros e da informação taxonômica disponível na fonte.</p></div>
+    </section>
+
+    <section id="loading" class="loading-card" hidden>
+      <div class="loader"></div><strong>Consultando o GBIF</strong><p>Buscando ocorrências e conferindo informações taxonômicas...</p>
+      <div class="loading-track"><span></span></div>
+    </section>
+
+    <section id="error-box" class="error-box" hidden><span>!</span><div><strong>Não foi possível concluir a consulta</strong><p id="error-message"></p></div><button id="dismiss-error" type="button" aria-label="Fechar">×</button></section>
+
+    <footer class="footer"><span>FERRAMENTA DE CONSULTA TAXONÔMICA</span><span>Dados fornecidos pelo <a href="https://www.gbif.org/" target="_blank" rel="noopener">GBIF / ALA</a></span></footer>
+  </main>
+  <script src="/static/script.js"></script>
+</body>
+</html>
